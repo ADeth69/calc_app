@@ -1,10 +1,13 @@
+import 'package:calc_app/commons/types.dart';
 import 'package:flutter/material.dart';
 
 class ButtonWidget extends StatelessWidget {
-  const ButtonWidget({super.key, required this.text, this.filled = false});
+  const ButtonWidget({super.key, required this.text, this.filled = false, required this.callback});
 
   final String text;
   final bool filled;
+
+  final ButtonEvent callback;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +32,7 @@ class ButtonWidget extends StatelessWidget {
     );
 
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: () {callback(text);},
       style: btnStyle,
       child: Text(text, textAlign: TextAlign.left, style: textStyle),
     );

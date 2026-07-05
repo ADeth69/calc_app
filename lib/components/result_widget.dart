@@ -1,9 +1,11 @@
+import 'package:calc_app/commons/types.dart';
 import 'package:flutter/material.dart';
 
 class ResultWidget extends StatelessWidget {
-  const ResultWidget({super.key, required this.text});
+  const ResultWidget({super.key, required this.text, required this.callback});
 
   final String text;
+  final ButtonEvent callback;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,9 @@ class ResultWidget extends StatelessWidget {
             height: 1
           ),
         ),
-        ElevatedButton(onPressed: (){},
+        ElevatedButton(onPressed: (){
+          callback("DELETE");
+        },
             style: btnStyle,
             child: Icon(color: Color.fromRGBO(133, 133, 133, 1), size: 26.0 ,Icons.backspace_outlined))
       ],
